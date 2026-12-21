@@ -1,0 +1,31 @@
+# infra/mail/compose.yml — dovecot (imap) + roundcube (webmail).
+# Public-safe base: the roundcube default user and the Brevo relay
+# host ride the .env file; brevo-smtp.php (the relay credentials) is
+# synced from shared/home-lab/mail/ into this directory before up.
+networks:
+  web:
+    external: true
+    name: web
+
+services:
+  dovecot:
+    build: .
+    container_name: dovecot
+    restart: unless-stopped
+    networks: [web]
+    expose: ["143"]
+
+  roundcube:
+    image: roundcube/roundcubemail:latest
+    container_name: roundcube
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ./brevo-smtp.php:/var/roundcube/config/brevo-smtp.php:ro
+    environment:
+      - ROUNDCUBEMAIL_DEFAULT_HOST=dovecot
+      - ROUNDCUBEMAIL_DEFAULT_PORT=143
+      - ROUNDCUBEMAIL_DEFAULT_USER=${RC_DEFAULT_USER:?RC_DEFAULT_USER is required (see .env.example)}
+      - ROUNDCUBEMAIL_SMTP_SERVER=${RC_SMTP_SERVER:?RC_SMTP_SERVER is required (see .env.example)}
+      - ROUNDCUBEMAIL_SMTP_PORT=587

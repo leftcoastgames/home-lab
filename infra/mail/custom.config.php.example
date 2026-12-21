@@ -1,0 +1,12 @@
+<?php
+// custom.config.php.example — roundcube overrides over the
+// docker-generated defaults. The real file rides shared/home-lab/mail/
+// (it holds the relay credentials — never commit it).
+
+// Load the default docker-generated config (database, imap, etc)
+include('/var/www/html/config/config.docker.inc.php');
+
+// Force the SMTP relay credentials
+ $config['smtp_host'] = 'tls://smtp-relay.example.com';
+ $config['smtp_user'] = 'your-smtp-login@smtp-brevo.com';
+ $config['smtp_pass'] = 'your-long-relay-key';

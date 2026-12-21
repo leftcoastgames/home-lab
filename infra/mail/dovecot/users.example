@@ -1,0 +1,7 @@
+# dovecot users — one line per mailbox: user:{SCHEME}password
+#
+# The real file rides shared/home-lab/mail/dovecot/ and is COPYed into
+# the image at build time (see infra/mail/Dockerfile) — it must exist
+# before `docker compose build`. Prefer CRYPT over PLAIN:
+#   doveadm pw -s CRYPT
+user@example.com:{PLAIN}change-me

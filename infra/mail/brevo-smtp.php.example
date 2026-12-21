@@ -1,0 +1,12 @@
+<?php
+// brevo-smtp.php.example — the relay credentials for roundcube's
+// outbound SMTP. The real file rides shared/home-lab/mail/ and mounts
+// read-only at /var/roundcube/config/brevo-smtp.php; the image
+// entrypoint include()s every *.php in that dir when it regenerates
+// config.docker.inc.php at container start. Do NOT add include() lines
+// here - config.docker.inc.php is already loaded and including it back
+// would recurse forever. Credentials come from the Brevo dashboard
+// (SMTP & API -> SMTP keys).
+$config['smtp_user'] = 'your-smtp-login@smtp-brevo.com';
+$config['smtp_pass'] = 'your-long-relay-key';
+$config['smtp_auth_type'] = 'LOGIN';
