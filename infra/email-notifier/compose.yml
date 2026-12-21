@@ -1,0 +1,15 @@
+# infra/email-notifier/compose.yml — the maildir watch stack.
+# Public-safe base: the host maildir path is a required env var (the
+# real value rides the .env file / shared/home-lab/).
+services:
+  email-notifier:
+    build: .
+    image: email-notifier:latest
+    container_name: email-notifier
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      # read-only: this program must never modify the mailbox
+      - ${BOX_MAILDATA_PATH:?BOX_MAILDATA_PATH is required (see .env.example)}:/maildata:ro
+      # config.json, state.json, notifications.csv, monitor.log live here
+      - ./data:/data

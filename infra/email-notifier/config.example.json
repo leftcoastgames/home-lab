@@ -1,0 +1,12 @@
+{
+  "maildir": "/maildata",
+  "poll_interval": 60,
+  "bootstrap": true,
+  "preview_length": 180,
+  "ntfy_url": "https://ntfy.sh",
+  "ntfy_topic": "CHANGE-ME-use-a-long-random-string",
+  "ntfy_tags": ["incoming_envelope"],
+  "click_url": "",
+  "ignore_senders": ["newsletter@example.com"],
+  "data_dir": ""
+}
