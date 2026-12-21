@@ -1,0 +1,21 @@
+# infra/gitea/compose.yml — the private git mirror (gitea).
+# Public-safe base: gitea's own secrets live in the data dir's app.ini
+# (server-side, never this repo). The data path rides the .env file.
+networks:
+  web:
+    external: true
+    name: web
+
+services:
+  gitea:
+    image: gitea/gitea:latest
+    container_name: gitea
+    restart: unless-stopped
+    networks: [web]
+    ports:
+      - "2222:22"    # git over ssh — the fleet's `gitea` ssh alias
+      - "3000:3000"  # the web ui, reached through the tunnel
+    volumes:
+      - ${GITEA_DATA_PATH:?GITEA_DATA_PATH is required (see .env.example)}:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro

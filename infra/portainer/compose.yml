@@ -1,0 +1,24 @@
+# infra/portainer/compose.yml — the container management UI.
+# The docker socket mount IS root-equivalent on the lab: this stack is
+# the most sensitive surface here. Reach it only through the tunnel.
+# The portainer_data named volume lives in the docker volume store.
+networks:
+  web:
+    external: true
+    name: web
+
+services:
+  portainer:
+    image: portainer/portainer-ce:latest
+    container_name: portainer
+    restart: always
+    networks: [web]
+    ports:
+      - "8000:8000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+
+volumes:
+  portainer_data:
