@@ -22,3 +22,7 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   Brevo relay creds).
 - knkn's web dir torn down on the lab (kon-kon replaced it; no
   container served it).
+- The audit follow-ups: the Brevo relay key rotates at the next mail
+  touch (it transited a session log during the harvest scan); dovecot
+  upgrades the users file to CRYPT schemes and drops
+  `auth_verbose_passwords` (both flagged in `infra/mail/README.md`).

@@ -14,11 +14,14 @@ loop for kotoralike is documented separately in `kotoralike-dev-tooling.md`.
 | Home lab | Debian, headless, ssh-only | Gitea pull-mirror fleet, self-hosted Actions runners (one per repo), nginx sites (space-vector ships to `/srv/web` — the copy IS the deploy), docker services, storage |
 | GitHub | leftcoastgames, 15 public repos | Source of truth. Hosted runners are free on public repos and survive lab death |
 
-**Notifications:** ntfy topics already land on the phone. Proposed topic split:
+**Notifications:** ntfy topics already land on the phone. Topic names are
+credentials — an ntfy.sh topic is readable by anyone who knows its name —
+so the real names ride shared/, never the repo (and the jobs reserve or
+auth-gate their topics when they land). The topic split, by role:
 
-- `lab-alerts` — high priority, something broke or acted (watchdog, recovery)
-- `lab-digest` — low priority, daily/weekly summaries (dev-log compiler, prune report)
-- `kotor-bot` — AI window reports (see the other doc)
+- the alerts topic — high priority, something broke or acted (watchdog, recovery)
+- the digest topic — low priority, daily/weekly summaries (dev-log compiler, prune report)
+- a per-bot topic — AI window reports (see the other doc)
 
 **Dead-man switch:** every scheduled job pings healthchecks.io (or equivalent)
 on completion. Silence is an alert, not a state.
@@ -115,7 +118,7 @@ never hide a broken site.
 - **Detection:** Gatus (config-as-code YAML, fits the determinism preference) or
   Uptime Kuma (friendlier UI). Runs on the **PC** — never on the monitored box.
   Monitors the public URL plus the lab's ssh port.
-- **Notification:** ntfy `lab-alerts`, high priority. If the lab itself is the
+- **Notification:** the alerts topic (ntfy), high priority. If the lab itself is the
   monitored thing, the alert leg must not depend on the lab (ntfy.sh cloud or
   Pushover fallback; self-hosted ntfy on the lab dies with the lab).
 - **Remediation** (`remediate.sh`, invoked over ssh by the watcher), a
@@ -151,7 +154,7 @@ watcher that distinguishes three states and remediates each:
 ```
 ping fails                        -> wakeonlan <mac>; wait 90s; recheck
 ping OK, ssh 22 fails,
-initramfs ssh (:2222) OK          -> disk locked -> unlock (below); wait; recheck
+initramfs ssh (unlock port) OK    -> disk locked -> unlock (below); wait; recheck
 ssh OK, health endpoint fails     -> hand off to Job 2 remediation ladder
 ```
 
@@ -198,7 +201,7 @@ done
 - Group by repo, then by conventional-commit prefix (`feat/fix/ci/docs/standards`)
   — commit discipline already makes this grouping clean.
 - Fold in dependabot merges logged by Job 1 (cross-referencing what the fleet merged).
-- Write `devlog-draft-<YYYY-Www>.md`, then ntfy `lab-digest`: "Draft ready:
+- Write `devlog-draft-<YYYY-Www>.md`, then the digest topic (ntfy): "Draft ready:
   23 commits across 6 repos, 2 PRs merged" with a click-through link.
 - A reminder without a draft is a nag; a draft is a starting point.
 
@@ -212,7 +215,7 @@ in chess-the-rts (godot watcher, setup-node 6->7 merge). The query works.
 
 - [ ] **Runner liveness watchdog** — highest-value alert not yet built. Weekly
   job: `gh api repos/*/actions/runners` for offline runners + last-run age per
-  repo; ntfy `lab-alerts` on any offline runner. Self-hosted runners fail
+  repo; the alerts topic (ntfy) on any offline runner. Self-hosted runners fail
   silently (the credential-persistence crash-loop proved it).
 - [ ] **Metadata backup** — the Gitea pull-mirror fleet captures git objects
   only; issues, PRs, releases exist nowhere else. `gickup` on a timer exports
@@ -223,7 +226,7 @@ in chess-the-rts (godot watcher, setup-node 6->7 merge). The query works.
 - [ ] **Fleet-wide secrets sweep** — scheduled `gitleaks` across all 15 repos,
   complementing the CI leak gate (catches history, not just diffs).
 - [ ] **Disk guard** — weekly `docker system prune` + df threshold alert via
-  ntfy `lab-alerts`. Full disks are the classic self-hosted-runner killer.
+  the alerts topic (ntfy). Full disks are the classic self-hosted-runner killer.
 - [ ] **Stale branch cleanup** — delete branches whose PRs merged > N days ago.
   Squash-merge habit makes this safe.
 
