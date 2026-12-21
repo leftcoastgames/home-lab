@@ -27,8 +27,10 @@ PATTERNS = [
 ]
 
 # The fleet templates carry the contact address — a bare domain, never
-# a subdomain — so they pass the patterns above.
-ALLOWLIST = {"SECURITY.md", "CONTRIBUTING.md"}
+# a subdomain. The lint does not scan itself: its pattern table IS the
+# topology text by definition (the docs_map-never-lists-itself
+# precedent).
+ALLOWLIST = {"SECURITY.md", "CONTRIBUTING.md", "tools/recon_lint.py"}
 
 
 def tracked_files() -> list:
