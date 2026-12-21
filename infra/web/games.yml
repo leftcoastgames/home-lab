@@ -1,0 +1,91 @@
+# infra/web/games.yml — the nginx serving layer for the game sites and
+# the hub. Content belongs to the game repos (each ships its own build
+# into ${WEB_ROOT}); this stack owns the serving shape: one nginx per
+# game (the shared game conf) and the hub with its routing conf. The
+# conf files ride shared/home-lab/nginx/ — the repo carries examples.
+# All host paths ride the WEB_ROOT env var (see .env.example).
+networks:
+  web:
+    external: true
+    name: web
+
+services:
+  bj21-web:
+    image: nginx:alpine
+    container_name: bj21-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/bj21:/usr/share/nginx/html:ro
+
+  hub-web:
+    image: nginx:alpine
+    container_name: hub-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/hub-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/site:/srv/list:ro
+      - ${WEB_ROOT}/hub:/usr/share/nginx/html:ro
+
+  hist-web:
+    image: nginx:alpine
+    container_name: hist-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/game-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/hivestrike:/usr/share/nginx/html:ro
+
+  rego-web:
+    image: nginx:alpine
+    container_name: rego-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/game-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/regolith:/usr/share/nginx/html:ro
+
+  cola-web:
+    image: nginx:alpine
+    container_name: cola-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/game-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/platinumbelt:/usr/share/nginx/html:ro
+
+  lunp-web:
+    image: nginx:alpine
+    container_name: lunp-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/game-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/lunarpatrol:/usr/share/nginx/html:ro
+
+  pointdefense-web:
+    image: nginx:alpine
+    container_name: pointdefense-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/game-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/pointdefense:/usr/share/nginx/html:ro
+
+  phix-web:
+    image: nginx:alpine
+    container_name: phix-web
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ${WEB_ROOT}/game-nginx:/etc/nginx/conf.d:ro
+      - ${WEB_ROOT}/phix:/usr/share/nginx/html:ro
