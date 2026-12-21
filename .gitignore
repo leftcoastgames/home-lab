@@ -1,0 +1,30 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Machine-generated junk (any stack)
+__pycache__/
+*.pyc
+
+# Run artifacts and logs (regenerable — never tracked)
+nohup.out
+*.log
+.coverage
+.coverage.*
+coverage.xml
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Secrets never enter the repo (universal secret law)
+.env
+deploy.local.json
+
+# home-lab: the .local layer carries real topology — shared/, not git
+*.local.yml
+*.local.env
+!*.local.example.yml
+infra/**/data/

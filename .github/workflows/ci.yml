@@ -1,0 +1,26 @@
+name: CI
+
+# infra repo: no build, no test suite yet (tests stub #1) — the check
+# verb, the leak gate, and the conformance check ARE the gate.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: check (lint + docs map + recon gate)
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./tools/check.sh
+
+  secrets:
+    uses: leftcoastgames/standards/.github/workflows/secrets-scan.yml@main
+
+  standards:
+    uses: leftcoastgames/standards/.github/workflows/standards-check.yml@main
+
+  flow:
+    uses: leftcoastgames/standards/.github/workflows/flow-check.yml@main

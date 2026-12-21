@@ -1,0 +1,8 @@
+# compose.local.example.yml — the .local override schema for the web
+# stack. The real override is compose.local.yml (git-ignored; it rides
+# shared/home-lab/). Placeholder hosts only — never real names.
+services:
+  site:
+    # example: pin the content volume when a release path ships it
+    # volumes:
+    #   - /srv/web/site:/usr/share/nginx/html:ro

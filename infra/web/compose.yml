@@ -1,0 +1,34 @@
+# infra/web/compose.yml — the root site and the cloudflared edge.
+# Public-safe base: the tunnel token rides the .env file and the
+# ingress names ride the tunnel config — nothing here is topology.
+networks:
+  web:
+    name: web
+    driver: bridge
+
+services:
+  site:
+    image: site:dunaway
+    build: ./site
+    container_name: site
+    restart: unless-stopped
+    networks: [web]
+    expose: ["80"]
+    volumes:
+      - ./site/motd.txt:/usr/share/nginx/html/motd.txt:ro
+      - ./site/index.html:/usr/share/nginx/html/index.html:ro
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CF_TUNNEL_TOKEN}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    networks: [web]
+    depends_on: [site]
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8

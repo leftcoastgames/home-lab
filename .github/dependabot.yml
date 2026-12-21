@@ -1,0 +1,13 @@
+# dependabot.yml — the fleet's update watcher. github-actions everywhere;
+# docker covers the stack's images (infra/**/Dockerfile + compose pins).
+
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
