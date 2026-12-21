@@ -11,10 +11,10 @@ ride the `.local` layer (see below), never this file.
 | stack | runs | owner | repo home |
 |:---|:---|:---|:---|
 | web | the root site + the cloudflared edge | home-lab | `infra/web` |
-| mail | dovecot, roundcube | home-lab | `infra/mail` (harvest pending) |
-| gitea | the private git mirror | home-lab | `infra/gitea` (harvest pending) |
-| portainer | container management UI | home-lab | `infra/portainer` (harvest pending) |
-| box | the box's own service | home-lab | `infra/box` (harvest pending) |
+| mail | dovecot, roundcube | home-lab | `infra/mail` (harvest pending — root-owned) |
+| gitea | the private git mirror | home-lab | `infra/gitea` |
+| portainer | container management UI | home-lab | `infra/portainer` |
+| box | the mail receiver | home-lab | `infra/box` |
 | email-notifier | the IMAP watch script | home-lab | `infra/email-notifier` |
 | game webs | nginx per game + the hub | nginx layer: home-lab; content: space-vector (hub et al), blackjacko (numero) | `infra/web` (harvest pending) |
 | media | postgres, redis, n8n, postiz, temporal + ui | left-coast-games-media-agent | their repo |

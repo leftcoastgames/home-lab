@@ -15,7 +15,7 @@ lot: prose allowed, issue refs optional.
 ## Now
 
 <!-- - [ ] the thing in flight (#N) -->
-<!-- - [ ] the per-stack harvest waves: web, email-notifier, mail, gitea, portainer, box (issues filed at publish) -->
+<!-- - [ ] the remaining harvest waves: mail (root-owned), the game-web nginx layer (issues filed at publish) -->
 
 ## Next
 

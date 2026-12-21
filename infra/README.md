@@ -10,7 +10,6 @@ One directory per stack the home-lab repo owns. The law:
 - Deploy from the repo (see `docs/runbook.md`, the deploy ritual); the
   lab is deployed state, never the source.
 
-Stacks: `web` (the root site + the cloudflared edge — harvested),
-`email-notifier` (harvest pending), `mail`, `gitea`, `portainer`, `box`
-(harvest pending). The media stack and the runner fleet live in their
-own repos (media-agent, standards).
+Stacks: `web`, `email-notifier`, `box`, `gitea`, `portainer` (harvested)
+and `mail` (harvest pending — root-owned). The media stack and the
+runner fleet live in their own repos (media-agent, standards).
