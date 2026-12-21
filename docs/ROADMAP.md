@@ -15,7 +15,8 @@ lot: prose allowed, issue refs optional.
 ## Now
 
 <!-- - [ ] the thing in flight (#N) -->
-<!-- - [ ] the remaining harvest waves: mail (root-owned), the game-web nginx layer (issues filed at publish) -->
+<!-- - [ ] the remaining wave: migrating the docker-run holdouts (gitea, portainer, the game webs) onto their composes, in a maintenance window -->
+<!-- done 2026-12-21: the knkn web dir torn down on the lab -->
 
 ## Next
 
