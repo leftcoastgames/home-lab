@@ -1,0 +1,21 @@
+# infra/box/compose.yml — the mail receiver (FastAPI): POST /receive with
+# the inbox-secret header writes into the Maildir that dovecot serves and
+# email-notifier watches. Public-safe base: the secret rides the .env.
+networks:
+  web:
+    external: true
+    name: web
+
+services:
+  box:
+    build: .
+    image: box:latest
+    container_name: box
+    restart: unless-stopped
+    networks: [web]
+    expose: ["8000"]
+    environment:
+      INBOX_SECRET: ${INBOX_SECRET:?INBOX_SECRET is required (see .env.example)}
+    volumes:
+      # Save the emails to the host server so they survive restarts
+      - ./maildata:/var/mail/Maildir
