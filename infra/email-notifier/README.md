@@ -13,7 +13,7 @@ framework, no daemon machinery, one JSON config surface.
 |---|---|
 | `email_notifier.py` | the whole program (Python stdlib + `requests`) |
 | `config.example.json` | template for `data/config.json` |
-| `Dockerfile` | `python:3.13-slim` + `requests`, runs as uid 1000 |
+| `Dockerfile` | `python:3.13-slim` + `requests`, runs as a non-root user |
 | `compose.yml` + `.env.example` | the stack: mounts the Maildir read-only + `./data` |
 | `data/config.json` | real settings (never committed, `chmod 600`) |
 | `data/state.json` | processed message filenames (survives reboots) |
