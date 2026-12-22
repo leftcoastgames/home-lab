@@ -13,9 +13,9 @@ services:
     container_name: portainer
     restart: always
     networks: [web]
-    ports:
-      - "8000:8000"
-      - "9443:9443"
+    # no host port publishes — the UI is reached only through the tunnel
+    # (admin hostname behind Cloudflare Access); the docker.sock mount is
+    # root-equivalent, so this stack never listens on the host.
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - portainer_data:/data
