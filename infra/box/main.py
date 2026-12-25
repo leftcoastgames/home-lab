@@ -1,9 +1,6 @@
 """main.py — the mail receiver: POST /receive writes into the Maildir.
-
-Produces: new Maildir messages (tmp/new/cur) for dovecot to serve and
-email-notifier to watch, plus a /health liveness answer.
-Consumes: the INBOX_SECRET env var (the one secret — set in the stack's
-.env file) and raw email bodies POSTed with the matching header.
+Produces: new Maildir messages for dovecot and email-notifier, plus a /health liveness answer.
+Consumes: the INBOX_SECRET env var and raw email bodies POSTed with the matching header.
 """
 import os
 import email
