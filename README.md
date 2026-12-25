@@ -6,6 +6,8 @@ and deployed like any other repo in the fleet. The lab runs Debian
 headless with docker compose everywhere; this repo is the source those
 composes deploy from, never a mirror of hand-edited server files.
 
+The operating manual: [docs/runbook.md](docs/runbook.md) — the bring-up contract, the gate included.
+
 ## Ownership map
 
 - **home-lab** (this repo) — mail (dovecot + roundcube), gitea,
@@ -41,6 +43,12 @@ composes deploy from, never a mirror of hand-edited server files.
 lints the markdown, checks the docs map, lints the shell, verifies
 attribution, and runs the recon gate — nothing tracked may carry a
 tailscale/LAN address or a real subdomain.
+
+## Credits
+
+The composes, jobs, and docs here are the owner's own work. The fleet
+auditors and deterministic git tooling come from
+[standards](https://github.com/leftcoastgames/standards) — GPL-3.0-or-later.
 
 ## License
 

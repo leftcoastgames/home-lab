@@ -1,8 +1,6 @@
 # instructions.md — Agent Rules for home-lab
 
-**mode: build**
-
-class: infra
+class: infrastructure
 
 gates: tests stub(#1), map on, comments on, a11y stub(#2), credits on
 
