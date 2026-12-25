@@ -3,7 +3,7 @@
 # The MACHINE layer (shared/ env files read by cron) stays file-based and
 # never depends on this container — see shared/home-lab/continuation.md §8.
 # Deployment: ~/opt/web/vaultwarden/ on the server (compose.yml + .env + data/),
-# hostname vault.dunaway.io behind Cloudflare Access. Signups: flip
+# hostname vault.<lab-domain> behind Cloudflare Access. Signups: flip
 # SIGNUPS_ALLOWED to false immediately after the owner account exists.
 networks:
   web:
@@ -17,7 +17,7 @@ services:
     restart: unless-stopped
     networks: [web]
     environment:
-      DOMAIN: https://vault.dunaway.io
+      DOMAIN: ${VAULTWARDEN_DOMAIN:?set in the server .env — see .env.example}
       SIGNUPS_ALLOWED: ${SIGNUPS_ALLOWED:-true}
       ADMIN_TOKEN: ${ADMIN_TOKEN:?ADMIN_TOKEN is required (see .env.example)}
     volumes:
