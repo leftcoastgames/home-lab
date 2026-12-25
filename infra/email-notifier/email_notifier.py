@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """email_notifier.py — watch a Maildir, push new-mail notes to ntfy.
-
-Produces: phone pushes through the ntfy REST API, a CSV log of every
-notification, and state.json tracking processed messages.
-Consumes: a Dovecot Maildir mounted read-only and data/config.json
-(the ntfy topic lives there — it is the one secret this tool holds).
+Produces: ntfy pushes, a CSV notification log, and state.json tracking processed messages.
+Consumes: a read-only Dovecot Maildir and data/config.json (the one secret this tool holds).
 """
 
 from __future__ import annotations
@@ -127,13 +124,16 @@ class HTMLStripper(HTMLParser):
         self.parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Append a newline when the tag is a line breaker."""
         if tag in self.BREAK_TAGS:
             self.parts.append("\n")
 
     def handle_data(self, data: str) -> None:
+        """Append raw text data to the parts list."""
         self.parts.append(data)
 
     def text(self) -> str:
+        """The stripped text — the accumulated parts joined."""
         return "".join(self.parts)
 
 
@@ -239,6 +239,7 @@ class ConsoleChannel(NotificationChannel):
     name = "console"
 
     def send(self, notification: dict) -> None:
+        """Print the notification to the console."""
         print("=" * 62)
         print(notification_title(notification))
         print(notification_body(notification))
@@ -257,6 +258,7 @@ class NtfyChannel(NotificationChannel):
         self.click = click
 
     def send(self, notification: dict) -> None:
+        """POST the notification to the ntfy topic — the phone push."""
         if requests is None:
             raise RuntimeError("the `requests` package is not installed")
         if not self.topic:
@@ -307,6 +309,7 @@ class EmailWatcher:
         return found
 
     def mark_seen(self, uid: str) -> None:
+        """Record the uid as seen and persist the state file."""
         self.seen.add(uid)
         save_state(self.state_path, self.seen)
 
@@ -404,6 +407,7 @@ def build_channels(config: dict, console_only: bool) -> list[NotificationChannel
 
 
 def main(argv=None) -> None:
+    """The entry: parse args, load the config, and run the poll loop."""
     args = parse_args(argv)
     config = load_config(args.config)  # exits if the file is missing or invalid
 

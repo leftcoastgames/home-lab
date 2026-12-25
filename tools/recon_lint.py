@@ -1,10 +1,6 @@
 """recon_lint.py — the topology leak gate for home-lab.
-
-Produces: exit 0 when every tracked file is free of real network
-topology (tailscale/LAN addresses, dunaway.io subdomains); otherwise a
-report naming the file, line, and matched pattern, and exit 1.
-Consumes: `git ls-files` (tracked files only — ignored files are where
-real values are supposed to live) and the pattern table below.
+Produces: an exit-0/1 verdict and a file-line-pattern report per leak found.
+Consumes: `git ls-files` (tracked files only) and the pattern table below.
 """
 import re
 import subprocess
