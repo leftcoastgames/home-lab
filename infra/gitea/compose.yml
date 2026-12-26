@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
     networks: [web]
     ports:
-      - "2222:22"    # git over ssh — the fleet's `gitea` ssh alias
+      - "51723:22"   # git over ssh — the fleet's `gitea` ssh alias
       - "3000:3000"  # the web ui, reached through the tunnel
     volumes:
       - ${GITEA_DATA_PATH:?GITEA_DATA_PATH is required (see .env.example)}:/data
