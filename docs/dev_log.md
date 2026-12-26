@@ -22,7 +22,11 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   Brevo relay creds).
 - knkn's web dir torn down on the lab (kon-kon replaced it; no
   container served it).
-- The audit follow-ups: the Brevo relay key rotates at the next mail
-  touch (it transited a session log during the harvest scan); dovecot
-  upgrades the users file to CRYPT schemes and drops
-  `auth_verbose_passwords` (both flagged in `infra/mail/README.md`).
+- The audit follow-ups: the Brevo relay key rotated 2026-12-26.
+  The new key lives in both relay files (brevo-smtp.php and
+  custom.config.php, parity verified by hash), roundcube was
+  recreated, the old key is revoked in Brevo, and the test mail went
+  through and arrived (it had transited a session log during the
+  harvest scan); dovecot still upgrades the users file to CRYPT
+  schemes and drops `auth_verbose_passwords` (both flagged in
+  `infra/mail/README.md`).
