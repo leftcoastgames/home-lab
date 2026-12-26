@@ -20,6 +20,20 @@ PATTERNS = [
      re.compile(r"\b192\.168\.\d{1,3}\.\d{1,3}\b")),
     ("real subdomain (*.dunaway.io)",
      re.compile(r"\b[a-z0-9-]+\.dunaway\.io\b")),
+    # History-leaked identifiers (the 2026-12-25 safety review): the vault
+    # hostname and the ntfy topic names were committed and later scrubbed.
+    # Policy is "rotate it stale, prevent regressions" — these names are
+    # dead and must never be recreated (not for the vault tunnel, not as
+    # topic names, not as examples). vault.dunaway.io is double-covered by
+    # the subdomain rule; the explicit entry documents WHY it burns.
+    ("burned identifier (vault.dunaway.io — never recreate)",
+     re.compile(r"\bvault\.dunaway\.io\b")),
+    ("burned identifier (lab-alerts — never recreate)",
+     re.compile(r"\blab-alerts\b")),
+    ("burned identifier (lab-digest — never recreate)",
+     re.compile(r"\blab-digest\b")),
+    ("burned identifier (kotor-bot — never recreate)",
+     re.compile(r"\bkotor-bot\b")),
 ]
 
 # The fleet templates carry the contact address — a bare domain, never
