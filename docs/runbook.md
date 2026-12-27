@@ -16,6 +16,7 @@ ride the `.local` layer (see below), never this file.
 | portainer | container management UI | home-lab | `infra/portainer` |
 | box | the mail receiver | home-lab | `infra/box` |
 | email-notifier | the IMAP watch script | home-lab | `infra/email-notifier` |
+| draw-coach | the daily drawing-practice pinger | home-lab | `infra/draw-coach` |
 | game webs | nginx per game + the hub | nginx layer: home-lab; content: space-vector (hub et al), blackjacko (numero) | `infra/web/games.yml` |
 | media | postgres, redis, n8n, postiz, temporal + ui | left-coast-games-media-agent | their repo |
 | runners | one self-hosted runner per repo (15) | standards | their repo |
