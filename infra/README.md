@@ -11,5 +11,6 @@ One directory per stack the home-lab repo owns. The law:
   lab is deployed state, never the source.
 
 Stacks: `web` (site + edge + the game-web nginx layer), `email-notifier`,
-`box`, `mail`, `gitea`, `portainer` — all harvested. The media stack and
-the runner fleet live in their own repos (media-agent, standards).
+`draw-coach`, `box`, `mail`, `gitea`, `portainer` — all harvested except
+`draw-coach`, the one authored here. The media stack and the runner
+fleet live in their own repos (media-agent, standards).

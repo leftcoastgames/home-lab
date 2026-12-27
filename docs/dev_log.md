@@ -30,3 +30,23 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   harvest scan); dovecot still upgrades the users file to CRYPT
   schemes and drops `auth_verbose_passwords` (both flagged in
   `infra/mail/README.md`).
+
+## 2026-12-26 — the draw-coach stack
+
+- New stack: `infra/draw-coach` — a daily drawing-practice coach that
+  pushes the day's assignment (warmup + the main drawabox slice + a
+  50% rule prompt) to a phone through ntfy.sh at 19:00, walking the
+  full drawabox curriculum (lessons 0-7 with the box, cylinder, wheel,
+  and treasure chest challenges in their official slots; 154 days at
+  the default pacing).
+- One stdlib-plus-requests python file (`bot.py`), the plan as data
+  (`curriculum.json`, `prompts.json`), state in the git-ignored
+  `data/` mount. The container loops (`restart: unless-stopped`) and
+  pings healthchecks.io after each push when a URL is configured. No
+  `.local` layer needed — the topic (the only secret) rides
+  `data/config.json`.
+- Homework page counts verified 2026-12-26 against the drawabox.com
+  lesson pages and community critique records; counts and pacing are
+  data, editable without touching the bot.
+- Runbook stack table, infra README, and the ownership map updated;
+  PROJECT_MAP regenerated.
