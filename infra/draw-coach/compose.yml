@@ -1,0 +1,13 @@
+# infra/draw-coach/compose.yml — the daily drawing-practice pinger.
+# Public-safe base: everything environment-specific (the ntfy topic and
+# the ping schedule) rides data/config.json, which never enters git.
+services:
+  draw-coach:
+    build: .
+    image: draw-coach:latest
+    container_name: draw-coach
+    restart: unless-stopped
+    user: "1000:1000"
+    volumes:
+      # config.json, state.json, coach.csv, coach.log live here
+      - ./data:/data

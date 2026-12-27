@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "reference": "https://drawabox.com",
+  "verified": "2026-12-26 against the drawabox.com lesson pages and community critique records",
+  "note": "Page counts follow the official homework lists; adjust any number and the schedule re-derives itself. Lesson pacing (pages per session) and challenge pacing ride data/config.json.",
+  "units": [
+    {
+      "id": "lesson-0",
+      "kind": "reading",
+      "title": "Lesson 0: Getting Started",
+      "url": "https://drawabox.com/lesson/0",
+      "brief": "Read Lesson 0: tools, mark making, how the course works, the 50% rule, warmups. No assigned drawing today - the fun half starts immediately."
+    },
+    {
+      "id": "lesson-1",
+      "kind": "lesson",
+      "title": "Lesson 1: Lines, Ellipses and Boxes",
+      "url": "https://drawabox.com/lesson/1",
+      "exercises": [
+        {"name": "Superimposed Lines", "pages": 2, "tip": "fraying only at the starting end; one confident stroke, no corrections"},
+        {"name": "Ghosted Lines", "pages": 1, "tip": "three planning dots, ghost the motion, then commit"},
+        {"name": "Ghosted Planes", "pages": 2, "tip": "bisect each plane edge to edge with ghosted lines"},
+        {"name": "Tables of Ellipses", "pages": 2, "tip": "draw through every ellipse twice, packed snug against the neighbors"},
+        {"name": "Ellipses in Planes", "pages": 2, "tip": "aim for the four midpoints; smooth beats accurate"},
+        {"name": "Funnels", "pages": 1, "tip": "keep each ellipse's minor axis aligned to the funnel's spine"},
+        {"name": "Plotted Perspective", "pages": 1, "tip": "ruler work; two-point constructions on the horizon line"},
+        {"name": "Rough Perspective", "pages": 2, "tip": "one vanishing point; ghost lines toward it, freehand the rest"},
+        {"name": "Rotated Boxes", "pages": 1, "tip": "rotate, do not expand; let the gaps between corners do the judging"},
+        {"name": "Organic Perspective", "pages": 2, "tip": "boxes flowing through space; overlap and size shift sell the depth"}
+      ]
+    },
+    {
+      "id": "250-boxes",
+      "kind": "challenge",
+      "title": "250 Box Challenge",
+      "url": "https://drawabox.com/lesson/250boxes",
+      "noun": "boxes",
+      "phases": [
+        {"name": "freehand Y-method constructions", "count": 250}
+      ],
+      "note": "5-6 boxes per page, ghost every line, and extend edges back to the vanishing points after each page to hunt convergence errors"
+    },
+    {
+      "id": "lesson-2",
+      "kind": "lesson",
+      "title": "Lesson 2: Contour Lines, Texture and Construction",
+      "url": "https://drawabox.com/lesson/2",
+      "exercises": [
+        {"name": "Organic Arrows", "pages": 2, "tip": "overlap and compression do all the storytelling"},
+        {"name": "Sausages with Contour Ellipses", "pages": 1, "tip": "contours hug the sausage's flow like tight rubber bands"},
+        {"name": "Sausages with Contour Curves", "pages": 1, "tip": "shift each curve's degree as the form turns in space"},
+        {"name": "Texture Analyses", "pages": 1, "tip": "four textures, one page; cast shadows only, no outlining"},
+        {"name": "Texture Gradients", "pages": 2, "tip": "dense to sparse; let the shadow shapes dissolve into the light"},
+        {"name": "Dissections", "pages": 2, "tip": "reference photos wrapped over forms; break the silhouette with shadows"},
+        {"name": "Form Intersections", "pages": 2, "tip": "same family first (box-box), then mix; draw through every form"}
+      ]
+    },
+    {
+      "id": "250-cylinders",
+      "kind": "challenge",
+      "title": "250 Cylinder Challenge",
+      "url": "https://drawabox.com/lesson/250cylinders",
+      "noun": "cylinders",
+      "phases": [
+        {"name": "arbitrary minor axis", "count": 150, "tip": "decide the minor axis first, build the ellipse around it"},
+        {"name": "constructed in boxes", "count": 100, "tip": "ellipse must touch all four sides; check the contact points"}
+      ],
+      "note": "the official split is 150 on arbitrary minor axes, then 100 constructed inside boxes"
+    },
+    {
+      "id": "lesson-3",
+      "kind": "lesson",
+      "title": "Lesson 3: Applying Construction to Plants",
+      "url": "https://drawabox.com/lesson/3",
+      "exercises": [
+        {"name": "Organic Arrows", "pages": 1, "tip": "keep them flowing; this is a warmup lap"},
+        {"name": "Leaves", "pages": 1, "tip": "draw through the leaf's flow line; additive construction for folds"},
+        {"name": "Branches", "pages": 1, "tip": "fork from the flow, overlap the joints, draw through each branch"},
+        {"name": "Plant Constructions", "pages": 8, "tip": "first four pages construction only; detail is optional on the rest"}
+      ]
+    },
+    {
+      "id": "lesson-4",
+      "kind": "lesson",
+      "title": "Lesson 4: Applying Construction to Insects and Arachnids",
+      "url": "https://drawabox.com/lesson/4",
+      "exercises": [
+        {"name": "Organic Forms with Contour Curves", "pages": 2, "tip": "degrees shift with the form; keep sausages simple"},
+        {"name": "Insect and Arachnid Constructions", "pages": 4, "tip": "build from sausages and boxes; draw through every form you lay down"}
+      ]
+    },
+    {
+      "id": "lesson-5",
+      "kind": "lesson",
+      "title": "Lesson 5: Applying Construction to Animals",
+      "url": "https://drawabox.com/lesson/5",
+      "exercises": [
+        {"name": "Organic Intersections", "pages": 2, "tip": "sausages piled and sagging over each other; shadows at contact points"},
+        {"name": "Bird Constructions", "pages": 2, "tip": "one page construction only, no detail or texture"},
+        {"name": "Non-Hooved Quadrupeds", "pages": 4, "tip": "two subjects, two full pages each (wolves, cats, bears...)"},
+        {"name": "Hooved Quadrupeds", "pages": 4, "tip": "two subjects, two full pages each (horses, deer, camels...)"},
+        {"name": "Animal Studies", "pages": 2, "tip": "anything else you like: lizards, fish, birds of prey"},
+        {"name": "Hybrids", "pages": 1, "tip": "combine pieces from the references you studied this lesson"}
+      ]
+    },
+    {
+      "id": "lesson-6",
+      "kind": "lesson",
+      "title": "Lesson 6: Applying Construction to Everyday Objects",
+      "url": "https://drawabox.com/lesson/6",
+      "exercises": [
+        {"name": "Form Intersections", "pages": 3, "tip": "tools unlock here: ballpoint, ruler, ellipse guide, french curves"},
+        {"name": "Everyday Object Constructions", "pages": 8, "tip": "mix boxy and cylindrical subjects; subdivision for precision is expected now"}
+      ]
+    },
+    {
+      "id": "25-wheels",
+      "kind": "challenge",
+      "title": "25 Wheel Challenge",
+      "url": "https://drawabox.com/lesson/25wheels",
+      "noun": "wheels",
+      "phases": [
+        {"name": "fully constructed wheels", "count": 25, "tip": "tackle after lesson 6 and the cylinders, before lesson 7; build the tire and rim with subdivision"}
+      ],
+      "note": "25 wheels, constructed carefully rather than rushed; they feed straight into vehicle construction"
+    },
+    {
+      "id": "100-chests",
+      "kind": "challenge",
+      "title": "100 Treasure Chest Challenge",
+      "url": "https://drawabox.com/lesson/100chests",
+      "noun": "chests",
+      "phases": [
+        {"name": "closed chests", "count": 25, "tip": "simple boxes with a half-sunk cylinder lid; all angles and orientations"},
+        {"name": "open chests", "count": 25, "tip": "lid rotated on its hinge axis; mind the foreshortened interior"},
+        {"name": "detailed chests", "count": 50, "tip": "open and closed in balance; PureRef for reference, design your own"}
+      ],
+      "note": "keep every sitting mixed: roughly a quarter closed, a quarter open, half detailed"
+    },
+    {
+      "id": "lesson-7",
+      "kind": "lesson",
+      "title": "Lesson 7: Applying Construction to Vehicles",
+      "url": "https://drawabox.com/lesson/7",
+      "exercises": [
+        {"name": "Form Intersections", "pages": 1, "tip": "one warmup lap before the heavy construction"},
+        {"name": "Cylinders in Boxes", "pages": 1, "tip": "ellipse guide allowed; apply the full error-checking method"},
+        {"name": "Form-Intersection Vehicles", "pages": 4, "tip": "primitives only, no grids or subdivision; lay the arrangement down"},
+        {"name": "Vehicle Constructions", "pages": 8, "tip": "boats, planes, wagons, spaceships all count; include orthographic plans"}
+      ]
+    }
+  ]
+}

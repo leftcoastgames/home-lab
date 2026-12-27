@@ -1,0 +1,13 @@
+{
+  "ntfy_url": "https://ntfy.sh",
+  "ntfy_topic": "CHANGE-ME-use-a-long-random-string",
+  "ping_time": "19:00",
+  "timezone": "America/Los_Angeles",
+  "pages_per_day": 2,
+  "boxes_per_day": 8,
+  "cylinders_per_day": 8,
+  "chests_per_day": 4,
+  "wheels_per_day": 2,
+  "healthchecks_url": "",
+  "data_dir": ""
+}
