@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "note": "The 50% rule: half of your drawing time is drawabox work, half is drawing for fun from observation or reference. This pool feeds the fun half - the daily pick is deterministic per day, so re-running shows the same prompt.",
+  "prompts": [
+    {"text": "10 x 1-minute gestures from Line of Action (line-of-action.com) - loose, no erasing", "tag": "gesture"},
+    {"text": "5 x 2-minute gestures from Quickposes (quickposes.com), pen only", "tag": "gesture"},
+    {"text": "Pose a dynamic action stance in JustSketchMe and construct it in pen from primitives", "tag": "3d reference"},
+    {"text": "Two-figure interaction in PoseMy.Art - build both figures from sausages, worry about faces never", "tag": "3d reference"},
+    {"text": "Pick a MagicPoser pose on your phone and construct the full figure on paper", "tag": "3d reference"},
+    {"text": "Hands: pose a hand in JustSketchMe at three angles and draw each one", "tag": "3d reference"},
+    {"text": "Your keyboard, from an angle you never look at it", "tag": "observation"},
+    {"text": "Your desk setup, top-down, as if planning a game level of it", "tag": "observation"},
+    {"text": "Whatever is on the window sill - constructed, not copied", "tag": "observation"},
+    {"text": "One shoe, three-quarter view, built from boxes and curves", "tag": "observation"},
+    {"text": "Your coffee mug with something weird inside it", "tag": "fun"},
+    {"text": "The view out your window, no bigger than your palm", "tag": "observation"},
+    {"text": "Texture-analyze one surface you own: denim, wood grain, knurled plastic", "tag": "texture"},
+    {"text": "Pick a texture in the kitchen and render it fading into blank paper", "tag": "texture"},
+    {"text": "Your headphones, fully constructed like a lesson 6 object", "tag": "construction"},
+    {"text": "Draw your bike helmet or a game controller as pure primitives first, then refine", "tag": "construction"},
+    {"text": "A creature hybrid: combine two animals you actually saw today", "tag": "fun"},
+    {"text": "Redraw something you drew years ago, same subject, current skills", "tag": "fun"},
+    {"text": "A plant from the house, leaves constructed through their flow lines", "tag": "observation"},
+    {"text": "Sketch the last thing you photographed on your phone", "tag": "observation"},
+    {"text": "25 random gestures from the Croquis Cafe videos on YouTube", "tag": "gesture"},
+    {"text": "Doodle a full page of tiny boxes in space - organic perspective for fun", "tag": "fun"},
+    {"text": "Invent a treasure chest you would actually steal, draw it three ways", "tag": "fun"},
+    {"text": "Your mouse or trackball, orthographic plan first like lesson 7", "tag": "construction"}
+  ],
+  "closers": [
+    "Pens up.",
+    "Ghost it, then commit.",
+    "Smooth first, correct later.",
+    "Draw through the forms.",
+    "Confidence over accuracy today.",
+    "Ink is for the plan you already made.",
+    "Half of this is supposed to be fun - keep it that way.",
+    "Small pages count too."
+  ]
+}
