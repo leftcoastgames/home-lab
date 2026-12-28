@@ -2,11 +2,15 @@
 
 class: infrastructure
 
-gates: tests on, map on, comments on, a11y stub(#2), credits on
+gates: tests on, map on, comments on, a11y on, credits on
+
+Ruling 2026-12-28 (#2): the markdown a11y rules (tools/markdown_lint.py:
+image alt text, heading order) are the a11y auditor while the docs are
+this repo's only first-party artifact; axe joins when the first
+first-party web surface lands in this tree.
 
 The universal law lives in `AGENTS.md` (the shared standards file this
-repo symlinks); this file adds the home-lab repo's specifics. The a11y
-stub cites its hand-roll issue: #2, the infra a11y hand-roll.
+repo symlinks); this file adds the home-lab repo's specifics.
 
 ## Canon
 
@@ -27,8 +31,7 @@ compose file in `infra/` (the tests gate: plain config where the stack
 needs no secrets, interpolated against the stack's `.env.example` where
 it carries real placeholders, `--no-interpolate` for the stacks whose
 required vars live in the server `.env`). CI (`.github/workflows/ci.yml`)
-runs the same steps plus the fleet's reusable workflows. `a11y` stubs at
-#2 (no UI surface exists — the hand-roll lands with the first one).
+runs the same steps plus the fleet's reusable workflows.
 
 ## Repo-specific laws
 

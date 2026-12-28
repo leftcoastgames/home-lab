@@ -7,6 +7,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# The a11y leg: the markdown a11y rules (image alt text, heading order)
+# are the auditor until a first-party web surface lands (issue #2).
 python3 tools/markdown_lint.py
 python3 tools/docs_map.py --check
 python3 tools/shell_lint.py
