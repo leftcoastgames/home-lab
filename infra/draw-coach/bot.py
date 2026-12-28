@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 # bot.py — the draw-coach: one drawing assignment a day, pushed at ping time.
 """bot.py — the draw-coach: one drawing assignment a day, pushed at ping time.
-Produces: ntfy pushes (warmup + main drawabox work + a 50% rule prompt),
-state.json progress, and coach.csv / coach.log records.
-Consumes: curriculum.json and prompts.json (the plan) plus data/config.json
-(the one secret this tool holds — the ntfy topic).
+Produces: ntfy pushes (warmup, drawabox work, the 50% rule), state.json progress, coach records.
+Consumes: curriculum.json, prompts.json (the plan), and data/config.json (the ntfy topic secret).
 """
 from __future__ import annotations
 
