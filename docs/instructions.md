@@ -2,12 +2,11 @@
 
 class: infrastructure
 
-gates: tests stub(#1), map on, comments on, a11y stub(#2), credits on
+gates: tests on, map on, comments on, a11y stub(#2), credits on
 
 The universal law lives in `AGENTS.md` (the shared standards file this
-repo symlinks); this file adds the home-lab repo's specifics. The stub
-issue numbers land at publish — #1 is the compose-config + smoke
-harness, #2 the infra a11y hand-roll.
+repo symlinks); this file adds the home-lab repo's specifics. The a11y
+stub cites its hand-roll issue: #2, the infra a11y hand-roll.
 
 ## Canon
 
@@ -22,12 +21,14 @@ harness, #2 the infra a11y hand-roll.
     ./tools/check.sh
 
 markdown lint, the docs map (`--check`), shell lint, the attribution
-check (vacuous until `brand/` exists), the recon gate, and `bash -n`
-over every tracked shell script. CI (`.github/workflows/ci.yml`) runs
-the same steps plus the fleet's reusable workflows. `tests` stubs at
-#1 (compose-config validation needs the runner/docker question
-settled); `a11y` stubs at #2 (no UI surface exists — the hand-roll
-lands with the first one).
+check (vacuous until `brand/` exists), the recon gate, `bash -n` over
+every tracked shell script, and `docker compose config` over every
+compose file in `infra/` (the tests gate: plain config where the stack
+needs no secrets, interpolated against the stack's `.env.example` where
+it carries real placeholders, `--no-interpolate` for the stacks whose
+required vars live in the server `.env`). CI (`.github/workflows/ci.yml`)
+runs the same steps plus the fleet's reusable workflows. `a11y` stubs at
+#2 (no UI surface exists — the hand-roll lands with the first one).
 
 ## Repo-specific laws
 

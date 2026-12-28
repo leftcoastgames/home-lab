@@ -1,7 +1,7 @@
 name: CI
 
-# infra repo: no build, no test suite yet (tests stub #1) — the check
-# verb, the leak gate, and the conformance check ARE the gate.
+# infra repo: the tests gate validates the composes (issue #1); the
+# check verb, the leak gate, and the conformance check ARE the gate.
 
 on:
   push:
