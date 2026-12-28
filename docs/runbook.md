@@ -19,10 +19,11 @@ ride the `.local` layer (see below), never this file.
 | draw-coach | the daily drawing-practice pinger | home-lab | `infra/draw-coach` |
 | game webs | nginx per game + the hub | nginx layer: home-lab; content: space-vector (hub et al), blackjacko (numero) | `infra/web/games.yml` |
 | media | postgres, redis, n8n, postiz, temporal + ui | left-coast-games-media-agent | their repo |
-| runners | one self-hosted runner per repo (15) | standards | their repo |
+| runners | one self-hosted runner per repo (13) | standards | their repo |
 
-Retired: the knkn web deployment (kon-kon replaced it) — server-side
-teardown pending. otis is an old project awaiting a cleanup ruling.
+Retired: the knkn web deployment and kon-kon (deleted outright,
+2026-12-28) — server-side teardown pending. otis is an old project
+awaiting a cleanup ruling.
 
 ## Secrets and the `.local` layer
 
