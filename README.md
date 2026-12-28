@@ -37,9 +37,9 @@ tailscale/LAN address or a real subdomain.
 
 ## Credits
 
-The composes, jobs, and docs here are the owner's own work. The fleet
-auditors and deterministic git tooling come from
-[standards](https://github.com/leftcoastgames/standards), GPL-3.0-or-later.
+Third-party assets keep their own license (documented in LICENSE.ASSETS).
+
+AI tooling: [GLM](https://z.ai) by z-ai: code and tooling assistance throughout.
 
 ## Licenses
 
