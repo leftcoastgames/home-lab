@@ -1,0 +1,8 @@
+# The docs-site law (#44): MkDocs builds plain markdown — the memory
+# bank IS the site. Keep nav shallow; docs/PROJECT_MAP.md renders like
+# any page. The repo needs docs/index.md as the landing page.
+site_name: home-lab
+site_description: The home lab's system of record: the mail stack, git hosting, the public edge, the CI runner fleet, and the box's own tooling.
+theme:
+  name: readthedocs
+docs_dir: docs
