@@ -22,7 +22,7 @@ lot: prose allowed, issue refs optional.
 
 <!-- - [ ] jobs/: the website watchdog + remediation ladder (git-tooling Job 2) -->
 <!-- - [ ] jobs/: lab recovery — WoL + LUKS unlock from the PC (git-tooling Job 3) -->
-<!-- - [ ] the knkn web teardown on the lab (retired; kon-kon replaced it) -->
+<!-- - [ ] the knkn + kon-kon web teardown on the lab (both retired) -->
 
 ## Later
 
