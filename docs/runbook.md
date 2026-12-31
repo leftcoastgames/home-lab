@@ -53,9 +53,9 @@ Three data classes, three homes:
 ## Lab recovery (LUKS + dropbear)
 
 The lab's root disk is LUKS-encrypted: every power cycle waits at the
-unlock prompt. Dropbear-in-initramfs answers ssh from the fleet machines
-(`ssh unlock-server`, port 22), then `cryptroot-unlock` takes the
-passphrase. The console fallback is monitor + keyboard at the box.
+unlock prompt. The initramfs ssh responder (dropbear) answers the fleet
+machines (`ssh unlock-server`, port 22), then `cryptroot-unlock` takes
+the passphrase. The console fallback is monitor + keyboard at the box.
 
 Two coupling rules keep that path alive:
 
