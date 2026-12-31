@@ -50,3 +50,26 @@ Append-only. Dated entries: what changed and why — evidence, not law.
   data, editable without touching the bot.
 - Runbook stack table, infra README, and the ownership map updated;
   PROJECT_MAP regenerated.
+
+## 2026-12-30 — the freeze, the unlock repair, the forensics posture
+
+- The lab hard-froze on 2026-12-26 (mid-idle; zero kernel warnings and
+  no shutdown sequence; last journal entry 16:17:01) and sat dark until
+  manual recovery on 2026-12-30 — console unlock, then healthy.
+- The ssh unlock had been dark since the 2026-12-21/22 address
+  rotations: the ssh configs were updated but the initramfs still pinned
+  the old static address, so dropbear came up where nothing looked for
+  it. Re-pinned, rebuilt both initrds, verified end-to-end (reboot →
+  unlock-server → cryptroot-unlock → boot).
+- Blueprint corrections land in this PR: port 22 (not the retired gitea
+  ssh port), the deb13 dropbear path, and the rotation coupling as an
+  explicit prereq.
+- Posture upgrades on the lab: watchdog 30s, nouveau blacklisted (the
+  headless GT 710 was the prime freeze suspect), journald fast-sync,
+  log-read groups, smartd, and the fsync-per-line kmsg logger on the
+  lab and the workstation — the workstation's own boot-failure evidence
+  (iGPU PSP firmware load failure on 2026-12-24) drove that logger's
+  design.
+- Away-resilience ruling recorded: the workstation is always off when
+  the owner is away, so unattended recovery belongs to the cloud
+  failover wave, not to the watcher.

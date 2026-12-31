@@ -159,12 +159,20 @@ ssh OK, health endpoint fails     -> hand off to Job 2 remediation ladder
 ```
 
 **Prereqs on the lab:** `dropbear-initramfs` (ssh inside initramfs) and
-Wake-on-LAN enabled in firmware.
+Wake-on-LAN enabled in firmware. On Debian 13 the dropbear config, host
+keys, and `authorized_keys` live in `/etc/dropbear/initramfs/` — the old
+`/etc/dropbear-initramfs/` path is gone. The unlock rides dropbear's
+default port 22; 2222 was the retired gitea ssh port, never dropbear's.
+**The initramfs pins a static address:** the `IP=` line in
+`/etc/initramfs-tools/initramfs.conf` must be re-pinned and
+`update-initramfs -u -k all` re-run whenever the LAN addresses change —
+the 2026-12-21/22 rotation updated the ssh configs but not this pin, and
+the unlock sat dark for nine days until the freeze recovery found it.
 
 **The unlock:**
 
 ```bash
-echo "$LUKS_PASS" | ssh -p 2222 root@lab-initramfs cryptroot-unlock
+echo "$LUKS_PASS" | ssh unlock-server cryptroot-unlock
 ```
 
 - `$LUKS_PASS` lives in a root-owned `600` env file on the PC only. It must
@@ -174,10 +182,13 @@ echo "$LUKS_PASS" | ssh -p 2222 root@lab-initramfs cryptroot-unlock
   "Lab is down — bring back up? [Yes] [Snooze]" — auto-yes after a grace period.
   Planned maintenance does not trigger a tug-of-war.
 - Run as a systemd timer every 5 minutes, `Persistent=true`, under `flock`.
-- **Known hole:** if the PC is asleep when the lab power-cycles, nobody is home.
-  Honest fixes, pick one later: a second watcher on something cheap and
-  always-on (Pi/router), or clevis + Tang (Tang on the PC) to standardize the
-  same trust model.
+- **Operating reality (2026-12-30 ruling):** the workstation is always off
+  when the owner is away — this watcher covers at-home recovery only, never
+  the away case. Away resilience is the cloud failover wave (see ROADMAP):
+  mirror the lab in the cloud, shift public traffic there during lab death,
+  keep the lab authoritative with private services on tailscale. A
+  mini-watcher (Pi/router) or clevis + Tang trades that for an always-on
+  unlock oracle — declined for now.
 
 ---
 
