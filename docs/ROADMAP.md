@@ -33,4 +33,10 @@ disk guard, and stale branch cleanup. Plus the async secret relay:
 machines passing secrets machine-to-machine with the lab as the relay
 (the shared-folder rsync is the near-term shape; the relay makes it
 push-based). otis needs a cleanup ruling — an old project, retire or
-revive.
+revive. Plus the cloud failover wave (decision 2026-12-30): mirror the
+lab in the cloud so public traffic shifts there during lab death, keep
+the lab authoritative with private services on tailscale only. Touches
+the home-lab stack and every deployed service with a public surface
+(space-vector, blackjacko, the media agent). The blueprint's Job 3
+watcher covers at-home recovery only — the workstation is always off
+when away.

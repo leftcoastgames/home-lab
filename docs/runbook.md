@@ -49,3 +49,26 @@ Three data classes, three homes:
 4. Verify: containers healthy, the public surface answers.
 5. The data mount's restic backups keep running regardless — git backs
    up intent, restic backs up state.
+
+## Lab recovery (LUKS + dropbear)
+
+The lab's root disk is LUKS-encrypted: every power cycle waits at the
+unlock prompt. Dropbear-in-initramfs answers ssh from the fleet machines
+(`ssh unlock-server`, port 22), then `cryptroot-unlock` takes the
+passphrase. The console fallback is monitor + keyboard at the box.
+
+Two coupling rules keep that path alive:
+
+- The initramfs pins a static address (`IP=` in
+  `/etc/initramfs-tools/initramfs.conf`). Re-pin it and rebuild
+  (`update-initramfs -u -k all`) whenever the LAN addresses rotate —
+  the address rotation of 2026-12-21/22 missed it and the unlock sat
+  dark until the 2026-12-26 freeze forced the discovery.
+- The runtime watchdog (30s) converts kernel hangs into automatic
+  reboots, which land in the unlock prompt — a freeze now ends at a
+  place recovery can reach.
+
+The workstation-side watcher (Job 3) covers at-home recovery only; the
+away case is the cloud failover wave (ROADMAP, decisions 2026-12-30).
+Concrete addresses, MACs, serials, and the incident records ride
+`shared/`, never this file.
